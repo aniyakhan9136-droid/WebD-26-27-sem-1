@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* 1. Basic Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #202b3c;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 2. Sidebar */
+
+.sidebar {
+    width: 245px;
+    background-color: #ffffff;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid #e9edf3;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #2457a7;
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 17px;
+    color: #202b3c;
+}
+
+.menu-label {
+    font-size: 11px;
+    color: #9ba5b3;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #687487;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #edf3fc;
+    color: #2457a7;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.user-profile {
+    border-top: 1px solid #e9edf3;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #e8eef8;
+    color: #2457a7;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.user-profile h4 {
+    font-size: 13px;
+}
+
+.user-profile p {
+    font-size: 11px;
+    color: #9ba5b3;
+    margin-top: 4px;
+}
+
+
+/* 3. Main Content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.welcome {
+    font-size: 11px;
+    color: #2457a7;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.subheading {
+    color: #8994a5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.header-date {
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #687487;
+}
+
+
+/* 4. Statistics Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card p {
+    color: #8994a5;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin: 12px 0;
+    color: #202b3c;
+}
+
+.stat-card span {
+    font-size: 11px;
+    color: #9ba5b3;
+}
+
+
+/* 5. Content Sections */
+
+.content-section {
+    background-color: white;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    padding: 23px;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.section-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.section-header p {
+    font-size: 12px;
+    color: #9ba5b3;
+    margin-top: 6px;
+}
+
+.section-header a {
+    text-decoration: none;
+    color: #2457a7;
+    font-size: 12px;
+}
+
+
+/* 6. Subject Cards */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.subject-card {
+    border: 1px solid #e9edf3;
+    border-radius: 9px;
+    padding: 17px;
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    border-color: #9eb9df;
+    transform: translateY(-3px);
+}
+
+.subject-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.subject-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.blue {
+    background: #eaf1fc;
+    color: #2457a7;
+}
+
+.orange {
+    background: #fff1e7;
+    color: #d17a32;
+}
+
+.green {
+    background: #e9f7ef;
+    color: #32976a;
+}
+
+.purple {
+    background: #f1edfc;
+    color: #8063bd;
+}
+
+.tag {
+    font-size: 9px;
+    color: #8994a5;
+}
+
+.subject-card h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.subject-card p {
+    font-size: 11px;
+    color: #9ba5b3;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #8994a5;
+    margin-top: 18px;
+}
+
+.progress-bar {
+    height: 5px;
+    background: #edf0f5;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.blue-progress {
+    width: 75%;
+    background: #4778bd;
+}
+
+.orange-progress {
+    width: 60%;
+    background: #e59a5c;
+}
+
+.green-progress {
+    width: 85%;
+    background: #54a981;
+}
+
+.purple-progress {
+    width: 50%;
+    background: #9278ca;
+}
+
+
+/* 7. Timetable and Assignments */
+
+.bottom-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.time {
+    font-size: 11px;
+    color: #8994a5;
+    width: 75px;
+    flex-shrink: 0;
+}
+
+.schedule-details {
+    flex: 1;
+}
+
+.schedule-details h4 {
+    font-size: 12px;
+}
+
+.schedule-details p {
+    font-size: 11px;
+    color: #9ba5b3;
+    margin-top: 5px;
+}
+
+.status {
+    background: #e9f7ef;
+    color: #32976a;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.status.upcoming {
+    background: #edf3fc;
+    color: #2457a7;
+}
+
+
+/* 8. Assignments */
+
+.assignment {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.assignment-icon {
+    width: 34px;
+    height: 34px;
+    background: #edf3fc;
+    color: #2457a7;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.assignment-details {
+    flex: 1;
+}
+
+.assignment-details h4 {
+    font-size: 12px;
+}
+
+.assignment-details p {
+    color: #9ba5b3;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.priority {
+    font-size: 9px;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.high {
+    background: #fdecec;
+    color: #cf5555;
+}
+
+.medium {
+    background: #fff4df;
+    color: #c28a29;
+}
+
+.low {
+    background: #e9f7ef;
+    color: #32976a;
+}
+
+
+/* 9. Weekly Progress */
+
+.weekly {
+    margin-top: 5px;
+}
+
+.section-header h3 {
+    color: #2457a7;
+    font-size: 14px;
+}
+
+.weekly-bar {
+    height: 9px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.weekly-fill {
+    width: 70%;
+    height: 100%;
+    background: #2457a7;
+    border-radius: 10px;
+}
+
+.weekly-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #8994a5;
+    margin-top: 10px;
+}
+
+
+/* 10. Footer */
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #9ba5b3;
+    font-size: 11px;
+}
+
+
+/* 11. Responsive Design */
+
+@media (max-width: 1050px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .menu-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    nav a {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .content-section {
+        padding: 16px;
+    }
+
+    .header-date {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .stats,
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* 1. Basic Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #202b3c;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 2. Sidebar */
+
+.sidebar {
+    width: 245px;
+    background-color: #ffffff;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid #e9edf3;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #2457a7;
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 17px;
+    color: #202b3c;
+}
+
+.menu-label {
+    font-size: 11px;
+    color: #9ba5b3;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #687487;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #edf3fc;
+    color: #2457a7;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.user-profile {
+    border-top: 1px solid #e9edf3;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #e8eef8;
+    color: #2457a7;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.user-profile h4 {
+    font-size: 13px;
+}
+
+.user-profile p {
+    font-size: 11px;
+    color: #9ba5b3;
+    margin-top: 4px;
+}
+
+
+/* 3. Main Content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.welcome {
+    font-size: 11px;
+    color: #2457a7;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.subheading {
+    color: #8994a5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.header-date {
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #687487;
+}
+
+
+/* 4. Statistics Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card p {
+    color: #8994a5;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin: 12px 0;
+    color: #202b3c;
+}
+
+.stat-card span {
+    font-size: 11px;
+    color: #9ba5b3;
+}
+
+
+/* 5. Content Sections */
+
+.content-section {
+    background-color: white;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    padding: 23px;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.section-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.section-header p {
+    font-size: 12px;
+    color: #9ba5b3;
+    margin-top: 6px;
+}
+
+.section-header a {
+    text-decoration: none;
+    color: #2457a7;
+    font-size: 12px;
+}
+
+
+/* 6. Subject Cards */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.subject-card {
+    border: 1px solid #e9edf3;
+    border-radius: 9px;
+    padding: 17px;
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    border-color: #9eb9df;
+    transform: translateY(-3px);
+}
+
+.subject-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.subject-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.blue {
+    background: #eaf1fc;
+    color: #2457a7;
+}
+
+.orange {
+    background: #fff1e7;
+    color: #d17a32;
+}
+
+.green {
+    background: #e9f7ef;
+    color: #32976a;
+}
+
+.purple {
+    background: #f1edfc;
+    color: #8063bd;
+}
+
+.tag {
+    font-size: 9px;
+    color: #8994a5;
+}
+
+.subject-card h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.subject-card p {
+    font-size: 11px;
+    color: #9ba5b3;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #8994a5;
+    margin-top: 18px;
+}
+
+.progress-bar {
+    height: 5px;
+    background: #edf0f5;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.blue-progress {
+    width: 75%;
+    background: #4778bd;
+}
+
+.orange-progress {
+    width: 60%;
+    background: #e59a5c;
+}
+
+.green-progress {
+    width: 85%;
+    background: #54a981;
+}
+
+.purple-progress {
+    width: 50%;
+    background: #9278ca;
+}
+
+
+/* 7. Timetable and Assignments */
+
+.bottom-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.time {
+    font-size: 11px;
+    color: #8994a5;
+    width: 75px;
+    flex-shrink: 0;
+}
+
+.schedule-details {
+    flex: 1;
+}
+
+.schedule-details h4 {
+    font-size: 12px;
+}
+
+.schedule-details p {
+    font-size: 11px;
+    color: #9ba5b3;
+    margin-top: 5px;
+}
+
+.status {
+    background: #e9f7ef;
+    color: #32976a;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.status.upcoming {
+    background: #edf3fc;
+    color: #2457a7;
+}
+
+
+/* 8. Assignments */
+
+.assignment {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.assignment-icon {
+    width: 34px;
+    height: 34px;
+    background: #edf3fc;
+    color: #2457a7;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.assignment-details {
+    flex: 1;
+}
+
+.assignment-details h4 {
+    font-size: 12px;
+}
+
+.assignment-details p {
+    color: #9ba5b3;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.priority {
+    font-size: 9px;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.high {
+    background: #fdecec;
+    color: #cf5555;
+}
+
+.medium {
+    background: #fff4df;
+    color: #c28a29;
+}
+
+.low {
+    background: #e9f7ef;
+    color: #32976a;
+}
+
+
+/* 9. Weekly Progress */
+
+.weekly {
+    margin-top: 5px;
+}
+
+.section-header h3 {
+    color: #2457a7;
+    font-size: 14px;
+}
+
+.weekly-bar {
+    height: 9px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.weekly-fill {
+    width: 70%;
+    height: 100%;
+    background: #2457a7;
+    border-radius: 10px;
+}
+
+.weekly-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #8994a5;
+    margin-top: 10px;
+}
+
+
+/* 10. Footer */
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #9ba5b3;
+    font-size: 11px;
+}
+
+
+/* 11. Responsive Design */
+
+@media (max-width: 1050px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .menu-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    nav a {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .content-section {
+        padding: 16px;
+    }
+
+    .header-date {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .stats,
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+</style>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <h2>StudyPlanner</h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#subjects">▤ My Subjects</a>
+            <a href="#timetable">◷ Timetable</a>
+            <a href="#assignments">☑ Assignments</a>
+            <a href="#progress">▥ Progress</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="user-avatar">S</div>
+                <div>
+                    <h4>Student</h4>
+                    <p>Personal Account</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <p class="welcome">STUDENT DASHBOARD</p>
+                <h1>Good Morning, Student!</h1>
+                <p class="subheading">
+                    Here's your learning overview for today.
+                </p>
+            </div>
+
+            <div class="header-date">
+                <span>📅</span>
+                December 20, 2026
+            </div>
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Subjects</p>
+                <h2>05</h2>
+                <span>Currently enrolled</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Study Hours</p>
+                <h2>04 hrs</h2>
+                <span>Today's study time</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Tasks</p>
+                <h2>08/12</h2>
+                <span>Tasks completed today</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Weekly Progress</p>
+                <h2>70%</h2>
+                <span>Weekly study goal</span>
+            </div>
+
+        </section>
+
+
+        <!-- Subjects -->
+        <section class="content-section" id="subjects">
+
+            <div class="section-header">
+                <div>
+                    <h2>My Subjects</h2>
+                    <p>Track your academic progress</p>
+                </div>
+
+                <a href="#subjects">View All →</a>
+            </div>
+
+
+            <div class="subject-grid">
+
+                <div class="subject-card">
+                    <div class="subject-top">
+                        <div class="subject-icon blue">M</div>
+                        <span class="tag">Mathematics</span>
+                    </div>
+
+                    <h3>Linear Algebra</h3>
+                    <p>Chapter 04</p>
+
+                    <div class="progress-info">
+                        <span>Progress</span>
+                        <span>75%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress blue-progress"></div>
+                    </div>
+                </div>
+
+
+                <div class="subject-card">
+                    <div class="subject-top">
+                        <div class="subject-icon orange">P</div>
+                        <span class="tag">Physics</span>
+                    </div>
+
+                    <h3>Electromagnetism</h3>
+                    <p>Chapter 03</p>
+
+                    <div class="progress-info">
+                        <span>Progress</span>
+                        <span>60%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress orange-progress"></div>
+                    </div>
+                </div>
+
+
+                <div class="subject-card">
+                    <div class="subject-top">
+                        <div class="subject-icon green">C</div>
+                        <span class="tag">Programming</span>
+                    </div>
+
+                    <h3>C++ Programming</h3>
+                    <p>Chapter 05</p>
+
+                    <div class="progress-info">
+                        <span>Progress</span>
+                        <span>85%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress green-progress"></div>
+                    </div>
+                </div>
+
+
+                <div class="subject-card">
+                    <div class="subject-top">
+                        <div class="subject-icon purple">A</div>
+                        <span class="tag">Artificial Intelligence</span>
+                    </div>
+
+                    <h3>Intelligent Agents</h3>
+                    <p>Chapter 02</p>
+
+                    <div class="progress-info">
+                        <span>Progress</span>
+                        <span>50%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress purple-progress"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Timetable and Assignments -->
+        <div class="bottom-section">
+
+
+            <!-- Timetable -->
+            <section class="content-section" id="timetable">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Today's Timetable</h2>
+                        <p>Your planned study sessions</p>
+                    </div>
+                </div>
+
+
+                <div class="schedule">
+
+                    <div class="schedule-row">
+                        <span class="time">09:00 AM</span>
+                        <div class="schedule-details">
+                            <h4>Mathematics</h4>
+                            <p>Linear Algebra</p>
+                        </div>
+                        <span class="status">Done</span>
+                    </div>
+
+
+                    <div class="schedule-row">
+                        <span class="time">11:00 AM</span>
+                        <div class="schedule-details">
+                            <h4>Physics</h4>
+                            <p>Electromagnetism</p>
+                        </div>
+                        <span class="status upcoming">Next</span>
+                    </div>
+
+
+                    <div class="schedule-row">
+                        <span class="time">02:00 PM</span>
+                        <div class="schedule-details">
+                            <h4>C++ Programming</h4>
+                            <p>Practice Questions</p>
+                        </div>
+                        <span class="status">Planned</span>
+                    </div>
+
+
+                    <div class="schedule-row">
+                        <span class="time">04:00 PM</span>
+                        <div class="schedule-details">
+                            <h4>Artificial Intelligence</h4>
+                            <p>Unit 02 Revision</p>
+                        </div>
+                        <span class="status">Planned</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Assignments -->
+            <section class="content-section" id="assignments">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Upcoming Tasks</h2>
+                        <p>Your pending assignments</p>
+                    </div>
+
+                    <a href="#assignments">View All →</a>
+                </div>
+
+
+                <div class="assignment">
+
+                    <div class="assignment-icon">M</div>
+
+                    <div class="assignment-details">
+                        <h4>Maths Assignment</h4>
+                        <p>Due: December 22</p>
+                    </div>
+
+                    <span class="priority high">High</span>
+
+                </div>
+
+
+                <div class="assignment">
+
+                    <div class="assignment-icon">P</div>
+
+                    <div class="assignment-details">
+                        <h4>Physics Notes</h4>
+                        <p>Due: December 24</p>
+                    </div>
+
+                    <span class="priority medium">Medium</span>
+
+                </div>
+
+
+                <div class="assignment">
+
+                    <div class="assignment-icon">C</div>
+
+                    <div class="assignment-details">
+                        <h4>C++ Practical</h4>
+                        <p>Due: December 26</p>
+                    </div>
+
+                    <span class="priority low">Low</span>
+
+                </div>
+
+
+                <div class="assignment">
+
+                    <div class="assignment-icon">A</div>
+
+                    <div class="assignment-details">
+                        <h4>AI Revision</h4>
+                        <p>Due: December 28</p>
+                    </div>
+
+                    <span class="priority medium">Medium</span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Weekly Progress -->
+        <section class="content-section weekly" id="progress">
+
+            <div class="section-header">
+                <div>
+                    <h2>Weekly Study Progress</h2>
+                    <p>Keep working towards your weekly goal</p>
+                </div>
+
+                <h3>14 / 20 Hours</h3>
+            </div>
+
+            <div class="weekly-bar">
+                <div class="weekly-fill"></div>
+            </div>
+
+            <div class="weekly-labels">
+                <span>70% completed</span>
+                <span>20 hours goal</span>
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            © 2026 StudyPlanner. Designed for better learning.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
